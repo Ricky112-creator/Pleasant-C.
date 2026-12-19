@@ -1,0 +1,10 @@
+# Pleasant Comfort Accommodation
+> "Where comfort meets luxury." Bed and breakfast guest house in Kimana, Kajiado County, Kenya. Air-conditioned rooms, free WiFi, secure parking. Bookings via WhatsApp.
+- Check-in from 14:00, check-out by 12:00
+- WhatsApp or call: +254 725 153 212, +254 713 052 011
+- Plus code: 6G2P+4X Kimana
+## Pages
+- [Home](https://pleasantcomfortkimana.pages.dev/)
+- [Rooms](https://pleasantcomfortkimana.pages.dev/rooms.html)
+- [Guest info](https://pleasantcomfortkimana.pages.dev/info.html)
+- [Book](https://pleasantcomfortkimana.pages.dev/contact.html)
