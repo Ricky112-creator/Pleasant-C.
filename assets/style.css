@@ -148,9 +148,6 @@ header{gap:.7rem}header .logo{margin-right:auto}nav{margin-right:auto}
 .hs-wrap.pin .hs-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-right:0}
 .hs-wrap.pin .hs-track{overflow:visible;scroll-snap-type:none;width:max-content;will-change:transform}
 .hs-wrap.pin figure{flex-basis:34rem}
-.trail{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-.trail img{position:absolute;width:150px;height:112px;object-fit:cover;border-radius:12px;opacity:0;transform:translate(-50%,-50%) scale(.6);animation:tr 1.2s var(--ease) forwards;box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
-@keyframes tr{18%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--r))}100%{opacity:0;transform:translate(-50%,-64%) scale(.88) rotate(var(--r))}}
 .hero.fx .bg:not(.rev){filter:grayscale(.9) brightness(.72)}
 .hero .rev{-webkit-mask-image:radial-gradient(circle 160px at var(--mx,-999px) var(--my,-999px),#000 25%,transparent 100%);mask-image:radial-gradient(circle 160px at var(--mx,-999px) var(--my,-999px),#000 25%,transparent 100%)}
 .intro{position:fixed;inset:0;background:var(--acc);color:var(--on);display:grid;place-items:center;z-index:100;pointer-events:none;font:500 clamp(2rem,7vw,4.5rem) Georgia,serif;transition:transform .9s var(--ease) .9s}
@@ -158,7 +155,7 @@ header{gap:.7rem}header .logo{margin-right:auto}nav{margin-right:auto}
 #toast{position:fixed;left:50%;bottom:calc(6rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--fg);color:var(--bg);padding:.7rem 1.1rem;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);z-index:80;font-size:.95rem}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (min-width:761px){#toast{bottom:2rem}}
-@media (prefers-reduced-motion:reduce){.intro,.trail{display:none}.js .ph img{transform:none}}
+@media (prefers-reduced-motion:reduce){.intro{display:none}.js .ph img{transform:none}}
 
 /* v6 reveal footer, 3D carousel, video-style hero, WhatsApp chips */
 body.rf footer{position:fixed;left:0;right:0;bottom:0;z-index:0;width:100%;padding-bottom:3rem;background:var(--bg)}
