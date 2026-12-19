@@ -35,4 +35,13 @@ er.textContent="";
 var m="Hello Pleasant Comfort, I’d like to book.\nName: "+n+"\nRoom: "+d.get("room")+"\nCheck-in: "+d.get("in")+"\nCheck-out: "+d.get("out")+"\nGuests: "+d.get("guests");
 var note=(d.get("note")||"").toString().trim();if(note)m+="\nNote: "+note;
 $("#st").textContent="Opening WhatsApp…";window.open(wa(m),"_blank","noopener")})}
+var lb=$("#lb");
+if(lb){var li=$("img",lb),lc=$("p",lb);
+var openLb=function(i){li.src=i.currentSrc||i.src;li.alt=i.alt;lc.textContent=i.alt;lb.showModal()};
+$$("img.z").forEach(function(i){i.tabIndex=0;i.setAttribute("role","button");i.addEventListener("click",function(){openLb(i)});i.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openLb(i)}})});
+$(".lbx",lb).addEventListener("click",function(){lb.close()});
+lb.addEventListener("click",function(e){if(e.target===lb)lb.close()})}
+var rs=$("#room"),rp=$("#rp");
+if(rs&&rp){var RP={"Budget Single Room":["teal","Bed with teal and black print cover and net by the window"],"Budget Double Room":["double","White-linen double bed with wooden headboard"],"Family Room":["colour","Bright room with blue walls and a patterned bed cover"],"Not sure yet":["check","Bed with check-pattern cover and white pillows"]};
+rs.addEventListener("change",function(){var r=RP[rs.value];rp.src="assets/img/"+r[0]+".jpg";rp.alt=r[1]+" at Pleasant Comfort Guest House, Kimana";$("#rpc").textContent=rs.value})}
 })();
