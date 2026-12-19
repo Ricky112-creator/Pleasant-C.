@@ -194,3 +194,26 @@ body.rf main{position:relative;z-index:2;background:var(--bg)}
 @media print{.chap,.chips,.c3-ctl{display:none}}
 
 .theme.lang{width:auto;min-width:2.4rem;padding:0 .6rem;font:600 .78rem system-ui,sans-serif;letter-spacing:.06em}
+
+/* v8 liquid glass, silk, pour, sunset, pond, flashlight, shatter */
+#bar{background:var(--sunset,var(--gold))}
+#glow{background:radial-gradient(420px circle at var(--x,50%) var(--y,30%),color-mix(in srgb,var(--sunset,var(--gold)) 22%,transparent),transparent 70%)}
+#pour{position:fixed;right:.7rem;top:28vh;height:44vh;width:12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fg) 22%,transparent);background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(6px);overflow:hidden;z-index:30;pointer-events:none}
+#pour i{position:absolute;inset:0;background:linear-gradient(to top,var(--sunset,var(--acc)),color-mix(in srgb,var(--sunset,var(--acc)) 45%,#fff));transform-origin:50% 100%;transform:scaleY(0)}
+.cta{position:relative;overflow:hidden}
+.silk{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.cta>*:not(.silk){position:relative;z-index:1}
+.pond{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:radial-gradient(circle,transparent 58%,rgba(255,255,255,.75) 60%,transparent 67%);pointer-events:none;z-index:2;opacity:0;animation:pond 1.6s cubic-bezier(.2,.7,.3,1) forwards}
+.pond.acc{background:radial-gradient(circle,transparent 58%,color-mix(in srgb,var(--acc) 60%,transparent) 60%,transparent 67%)}
+@keyframes pond{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(24)}}
+#fl{display:none;position:fixed;inset:0;z-index:39;pointer-events:none;background:radial-gradient(circle 200px at var(--fx,50%) var(--fy,50%),transparent 0,rgba(0,0,0,.45) 55%,rgba(0,0,0,.9) 100%)}
+html.fl #fl{display:block}
+.fl-b[aria-pressed="true"]{background:var(--acc);color:var(--on)}
+.glass404{position:relative;width:min(100%,26rem);height:11rem;margin:0 0 1.5rem;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.glass404 .sh{position:absolute;inset:0;display:grid;place-items:center;border-radius:20px;color:rgba(255,255,255,.92);font:600 6rem Georgia,serif;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 70%,transparent),color-mix(in srgb,var(--gold) 55%,transparent));box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 12px 30px rgba(255,255,255,.18);transition:transform 1.15s cubic-bezier(.55,0,.95,.45),opacity 1.15s ease-in}
+.glass404.gone .sh{opacity:0}
+.sw-a{position:absolute;inset:0}
+.dock,#toast,.chap .cp,.c3-b,.chip,.theme{backdrop-filter:blur(14px) saturate(1.7);-webkit-backdrop-filter:blur(14px) saturate(1.7);background-image:linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,0) 48%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.06),0 6px 18px -10px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion:reduce){.pond{display:none}}
+@media print{#pour,#fl,.glass404{display:none}}
+.silk{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
