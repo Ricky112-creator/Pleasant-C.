@@ -12,4 +12,4 @@ Connect this repo, framework preset **None**, build command empty, output direct
 
 Business details come from public listings (Trip.com and Kenya accommodation sites). Verify them with the owner.
 
-`Awwardy project✔️.md` is the effects and audit checklist; it is not part of the site.
+`AWARD-PLAYBOOK.md` holds the instructions for Claude, the effects catalog and the status ledger; it is not part of the site.
