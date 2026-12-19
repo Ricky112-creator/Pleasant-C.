@@ -141,6 +141,6 @@ if(lbtn){lbtn.textContent=l==="sw"?"EN":"SW";lbtn.lang=l==="sw"?"en":"sw";lbtn.s
 if(save){try{localStorage.setItem("pc-lang",l)}catch(e){}}}
 if(thm){lbtn=document.createElement("button");lbtn.type="button";lbtn.className="theme lang";thm.after(lbtn);lbtn.addEventListener("click",function(){setLang(LANG==="sw"?"en":"sw",true);toast(LANG==="sw"?"Kiswahili":"English")});}
 var sl=null;try{sl=localStorage.getItem("pc-lang")}catch(e){}
-if(!sl){var nl=(navigator.language||"").toLowerCase();sl=nl.indexOf("sw")===0?"sw":"en"}
+if(sl!=="sw")sl="en"
 setLang(sl,false);
 })();
