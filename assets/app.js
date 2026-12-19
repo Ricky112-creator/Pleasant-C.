@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-var WA="254725153212"; /* replace with the guest house WhatsApp number, digits only, with country code */
+var WA="254725153212"; /* guest house WhatsApp number, digits only, with country code */
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var rm=matchMedia("(prefers-reduced-motion:reduce)").matches,fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 function wa(m){return"https://wa.me/"+WA+"?text="+encodeURIComponent(m)}
