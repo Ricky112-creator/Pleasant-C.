@@ -81,4 +81,40 @@ var names=["double","teal","colour","check","walkway","bath","basin"],ni=0,lx=-9
 hr.addEventListener("pointermove",function(e){var b=hr.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;hr.style.setProperty("--mx",x+"px");hr.style.setProperty("--my",y+"px");rv.style.setProperty("--mx",x+"px");rv.style.setProperty("--my",y+"px");
 if(Math.hypot(x-lx,y-ly)>110){lx=x;ly=y;var im=document.createElement("img");im.src="assets/img/"+names[ni++%names.length]+".jpg";im.alt="";im.style.left=x+"px";im.style.top=y+"px";im.style.setProperty("--r",(Math.random()*14-7)+"deg");tr2.appendChild(im);setTimeout(function(){im.remove()},1250);while(tr2.children.length>9)tr2.firstChild.remove()}});
 hr.addEventListener("pointerleave",function(){rv.style.setProperty("--mx","-999px")})}
+
+/* v6 */
+var ft=$("footer"),mn=$("main");
+if(ft&&mn&&fine&&!rm){var rf=function(){document.body.classList.add("rf");var h=ft.offsetHeight;if(!matchMedia("(min-width:900px)").matches||h>=innerHeight*.7){document.body.classList.remove("rf");mn.style.marginBottom=""}else mn.style.marginBottom=h+"px"};
+rf();addEventListener("resize",rf);addEventListener("load",rf)}
+$$(".chip[data-q]").forEach(function(c){c.href=wa(c.dataset.q);c.target="_blank";c.rel="noopener";c.addEventListener("click",function(){toast("Opening WhatsApp…")})});
+var c3=$(".c3d");
+if(c3){var ss=$$(".c3-s",c3),n3=ss.length,k3=0,cn=$(".c3-n",c3);
+var rend=function(){ss.forEach(function(s,i){var o=i-k3;if(o>n3/2)o-=n3;if(o<-n3/2)o+=n3;var a=Math.abs(o),im=$("img",s);s.style.setProperty("--o",o);s.style.setProperty("--a",a);s.classList.toggle("on",o===0);s.setAttribute("aria-hidden",o!==0?"true":"false");im.tabIndex=o===0?0:-1;im.setAttribute("role",o===0?"button":"presentation")});
+cn.textContent=(k3+1)+" of "+n3+": "+$("figcaption",ss[k3]).textContent};
+var go3=function(d){k3=(k3+d+n3)%n3;rend()};
+$$(".c3-b",c3).forEach(function(b){b.addEventListener("click",function(){go3(+b.dataset.d)})});
+ss.forEach(function(s,i){var im=$("img",s);s.addEventListener("click",function(){if(i!==k3){k3=i;rend()}else if(lb)openLb(im)});im.addEventListener("keydown",function(e){if(i===k3&&(e.key==="Enter"||e.key===" ")){e.preventDefault();if(lb)openLb(im)}})});
+c3.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){go3(-1)}else if(e.key==="ArrowRight"){go3(1)}});
+var sx=null,stg=$(".c3-stage",c3);stg.addEventListener("pointerdown",function(e){sx=e.clientX});
+stg.addEventListener("pointerup",function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>45)go3(dx<0?1:-1)});stg.addEventListener("pointercancel",function(){sx=null});
+rend()}
+var vh=$(".hero"),vb=vh&&$(".bg:not(.rev)",vh);
+if(vh&&vb){var SL=[["double","Bright double bed","White-linen double bed with wooden headboard at Pleasant Comfort Accommodation, Kimana, Kenya","center"],["teal","Teal-print single room","Bed with teal and black print cover, white pillows and net by the window, Pleasant Comfort Accommodation, Kimana","center"],["colour","Blue-walled family room","Bright room with blue walls and a patterned bed cover at Pleasant Comfort Accommodation, Kimana","center"],["walkway","The pink walkway","Pink railed upper-floor walkway of Pleasant Comfort Accommodation, Kimana, Kenya","50% 35%"]];
+var vr=$(".rev",vh),xf=vb.cloneNode(false);xf.className="bg xf";xf.alt="";xf.removeAttribute("fetchpriority");xf.setAttribute("aria-hidden","true");xf.loading="lazy";vb.before(xf);
+var D=6000,cur=0,el=0,paused=rm,vis=true,lt=0,busy=false;
+var ch=document.createElement("div");ch.className="chap";ch.setAttribute("role","group");ch.setAttribute("aria-label","Hero photo chapters");
+var fills=[];SL.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.className="c";b.setAttribute("aria-label","Show photo "+(i+1)+" of "+SL.length+": "+s[1]);b.innerHTML="<i><span></span></i>";fills.push($("span",b));b.addEventListener("click",function(){show(i)});ch.appendChild(b)});
+var pb=document.createElement("button");pb.type="button";pb.className="cp";ch.appendChild(pb);
+var spf=function(){pb.textContent=paused?"▶":"❚❚";pb.setAttribute("aria-label",paused?"Play photo slideshow":"Pause photo slideshow")};spf();
+pb.addEventListener("click",function(){paused=!paused;spf()});vh.appendChild(ch);
+var paint=function(){fills.forEach(function(f,i){f.style.transform="scaleX("+(i<cur?1:i===cur?Math.min(1,el/D):0)+")"});$$(".c",ch).forEach(function(b,i){if(i===cur)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")})};paint();
+var show=function(i){if(busy||i===cur){el=0;paint();return}busy=true;var s=SL[i],src="assets/img/"+s[0]+".jpg",pre=new Image();
+var done=function(){xf.src=src;xf.style.objectPosition=s[3];if(!rm){vb.style.opacity=0;if(vr)vr.style.opacity=0}
+setTimeout(function(){vb.style.transition=vr&&(vr.style.transition="none")||"none";vb.src=src;vb.alt=s[2];vb.style.objectPosition=s[3];if(vr){vr.src=src;vr.style.objectPosition=s[3]}vb.style.opacity="";if(vr)vr.style.opacity="";void vb.offsetWidth;vb.style.transition="";if(vr)vr.style.transition="";cur=i;el=0;busy=false;paint()},rm?0:950)};
+pre.onload=done;pre.onerror=function(){busy=false;cur=i;el=0;paint()};pre.src=src};
+new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(vh);
+var started=false,tick=function(t){var dt=t-lt;lt=t;if(started&&!paused&&vis&&!document.hidden&&!busy&&dt<250){el+=dt;if(el>=D)show((cur+1)%SL.length);else paint()}requestAnimationFrame(tick)};
+requestAnimationFrame(function(t){lt=t;tick(t)});
+var begin=function(){setTimeout(function(){started=true},introOn?2600:1200)};
+if(document.readyState==="complete")begin();else addEventListener("load",begin)}
 })();

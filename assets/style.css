@@ -159,3 +159,36 @@ header{gap:.7rem}header .logo{margin-right:auto}nav{margin-right:auto}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (min-width:761px){#toast{bottom:2rem}}
 @media (prefers-reduced-motion:reduce){.intro,.trail{display:none}.js .ph img{transform:none}}
+
+/* v6 reveal footer, 3D carousel, video-style hero, WhatsApp chips */
+body.rf footer{position:fixed;left:0;right:0;bottom:0;z-index:0;width:100%;padding-bottom:3rem;background:var(--bg)}
+body.rf main{position:relative;z-index:2;background:var(--bg)}
+.chap{position:absolute;left:50%;bottom:1.8rem;translate:-50% 0;z-index:3;display:flex;align-items:center;gap:.5rem;width:min(30rem,88%)}
+.chap .c{flex:1;height:2.75rem;background:none;border:0;padding:0;cursor:pointer;position:relative}
+.chap .c i{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:rgba(255,255,255,.35);border-radius:3px;overflow:hidden}
+.chap .c i span{display:block;height:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+.chap .cp{width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid rgba(255,255,255,.65);background:rgba(0,0,0,.25);color:#fff;font-size:.85rem;cursor:pointer;flex:none}
+.hero .bg{transition:opacity .9s ease}
+.hero .xf{z-index:0}
+@media (max-width:760px){.chap{bottom:5.8rem}}
+.c3d{margin-top:1rem}
+.c3-stage{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem}
+.c3-s{flex:0 0 min(78vw,22rem);margin:0;scroll-snap-align:start}
+.c3-s img{aspect-ratio:4/3;width:100%;object-fit:cover;border-radius:18px;display:block}
+.c3-s figcaption{margin-top:.6rem;color:var(--mut);text-align:center}
+.c3-ctl{display:none;align-items:center;justify-content:center;gap:1rem;margin-top:.4rem}
+.js .c3-ctl{display:flex}
+.c3-b{width:2.9rem;height:2.9rem;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:1.2rem;cursor:pointer;transition:transform .2s var(--ease)}
+.c3-b:active{transform:scale(.94)}
+.c3-n{min-width:11rem;text-align:center;color:var(--mut);font-size:.95rem}
+.js .c3-stage{display:block;position:relative;height:calc(min(62vw,24rem)*.75 + 3.4rem);perspective:1200px;overflow:hidden;touch-action:pan-y;scroll-snap-type:none;padding:0}
+.js .c3-s{position:absolute;left:50%;top:0;width:min(70%,24rem);transform:translateX(calc(-50% + var(--o,0)*56%)) translateZ(calc(var(--a,0)*-170px)) rotateY(calc(var(--o,0)*-30deg));z-index:calc(10 - var(--a,0));opacity:calc(1 - var(--a,0)*.3);transition:transform .8s var(--ease),opacity .8s var(--ease)}
+.js .c3-s:not(.on){cursor:pointer}
+.js .c3-s figcaption{opacity:0;transition:opacity .4s}.js .c3-s.on figcaption{opacity:1}
+.js .c3-s.on img{cursor:zoom-in}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
+.chip{display:inline-flex;align-items:center;min-height:2.75rem;padding:.5rem 1.1rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);text-decoration:none;font-size:.97rem;transition:transform .2s var(--ease),background .2s,color .2s,border-color .2s}
+.chip:active{transform:scale(.97)}
+@media (hover:hover){.chip:hover{background:var(--acc);color:var(--on);border-color:var(--acc)}}
+@media (prefers-reduced-motion:reduce){.c3-s,.c3-s figcaption,.hero .bg{transition:none!important}}
+@media print{.chap,.chips,.c3-ctl{display:none}}
