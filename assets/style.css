@@ -192,3 +192,5 @@ body.rf main{position:relative;z-index:2;background:var(--bg)}
 @media (hover:hover){.chip:hover{background:var(--acc);color:var(--on);border-color:var(--acc)}}
 @media (prefers-reduced-motion:reduce){.c3-s,.c3-s figcaption,.hero .bg{transition:none!important}}
 @media print{.chap,.chips,.c3-ctl{display:none}}
+
+.theme.lang{width:auto;min-width:2.4rem;padding:0 .6rem;font:600 .78rem system-ui,sans-serif;letter-spacing:.06em}
