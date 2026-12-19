@@ -181,4 +181,25 @@ var busy=false;function hit(px,py){if(busy||rm)return;busy=true;el.classList.add
 setTimeout(function(){shards.forEach(function(s){s.e.style.transition="none";s.e.style.transitionDelay="0ms";s.e.style.transform=""});void el.offsetWidth;shards.forEach(function(s){s.e.style.transition=""});el.classList.remove("gone");busy=false},2600)}
 el.addEventListener("pointerdown",function(e){var r=el.getBoundingClientRect();hit((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100)});
 if(!rm)setTimeout(function(){hit(50,50)},1400)})();
+
+/* v9 mobile pass */
+SW["Call us"]="Piga simu";SW["Directions"]="Maelekezo";SW["Share"]="Shiriki";SW["Save contact"]="Hifadhi mawasiliano";SW["Link copied"]="Kiungo kimenakiliwa";
+(function(){
+var nv=$("nav");if(!nv)return;
+var box=document.createElement("div");box.className="mact";
+var defs=[["a","Call us","tel:+254725153212"],["a","Directions","https://www.google.com/maps/search/?api=1&query=Pleasant+Comfort+Guest+House+Kimana"],["b","Save contact"]];
+if(navigator.share||navigator.clipboard)defs.splice(2,0,["b","Share"]);
+var labs=[];defs.forEach(function(d){var e=document.createElement(d[0]==="a"?"a":"button");if(d[0]==="a"){e.href=d[2];if(d[2].indexOf("http")===0){e.target="_blank";e.rel="noopener"}}else e.type="button";e.dataset.k=d[1];e.textContent=tr(d[1]);labs.push(e);box.appendChild(e);
+if(d[1]==="Share")e.addEventListener("click",function(){var u=location.origin+location.pathname.replace(/[^\/]*$/,"");if(navigator.share)navigator.share({title:"Pleasant Comfort Accommodation, Kimana",text:"Rooms in Kimana. Book in one WhatsApp chat.",url:u}).catch(function(){});else navigator.clipboard.writeText(u).then(function(){toast("Link copied")})});
+if(d[1]==="Save contact")e.addEventListener("click",function(){var v="BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Pleasant Comfort Accommodation\r\nORG:Pleasant Comfort Accommodation\r\nTEL;TYPE=CELL:+254725153212\r\nTEL;TYPE=CELL:+254713052011\r\nADR;TYPE=WORK:;;Kimana;Kajiado County;;;Kenya\r\nURL:"+location.origin+"/\r\nEND:VCARD\r\n",a=document.createElement("a");a.href=URL.createObjectURL(new Blob([v],{type:"text/vcard"}));a.download="Pleasant-Comfort.vcf";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)})});
+nv.appendChild(box);
+var _sl=setLang;setLang=function(l,s){_sl(l,s);labs.forEach(function(e){e.textContent=tr(e.dataset.k)})};
+function sync(){document.body.classList.toggle("mo",nv.classList.contains("open"))}
+if(mb){mb.addEventListener("click",sync);$$("nav>a").forEach(function(a){a.addEventListener("click",function(){setTimeout(sync,0)})})}
+var buzz=function(){if(navigator.vibrate&&!rm)navigator.vibrate(8)};
+document.addEventListener("pointerdown",function(e){if(e.pointerType==="touch"&&e.target.closest&&e.target.closest(".btn,.chip,.menu,.theme,.pn,.c3-b,.chap .c,.chap .cp"))buzz()},{passive:true});
+var dk=$(".dock");if(dk&&window.IntersectionObserver){var seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target)});dk.classList.toggle("away",seen.size>0)});[".cta","footer","#enquiry"].forEach(function(s){var el=$(s);if(el)io.observe(el)})}
+var hh=$(".hero");if(hh&&typeof show==="function"){var x0=null,y0=0;hh.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse")return;x0=e.clientX;y0=e.clientY});
+hh.addEventListener("pointerup",function(e){if(x0===null)return;var dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6){buzz();show((cur+(dx<0?1:-1)+SL.length)%SL.length)}});hh.addEventListener("pointercancel",function(){x0=null})}
+})();
 })();

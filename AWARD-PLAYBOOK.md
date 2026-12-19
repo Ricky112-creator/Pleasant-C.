@@ -48,6 +48,8 @@
 
 ## 4. Quality bar for every effect
 
+- **Mobile first check:** every change must be tested at 390x844 and 360x740 with touch, with no horizontal overflow. Anything hidden must be hidden with `visibility:hidden` as well as a transform, so it can never leak onto the page or into the tab order.
+
 - Animate only `transform` and `opacity` where possible. No layout thrash on scroll. Passive scroll listeners with one `requestAnimationFrame` batch.
 - At most one continuous `requestAnimationFrame` loop active per effect, and none off-screen. Canvas effects render at 0.3 to 0.5 scale.
 - No new network requests or libraries unless essential; prefer vanilla JS/CSS. If a library is unavoidable, pin the version and self-host.
@@ -64,6 +66,8 @@
 - Rooms: **3D carousel** ("A look inside") with swipe, arrows, keyboard, lightbox.
 - Book: WhatsApp quick-question **chips**, form that opens a prefilled WhatsApp message, nights counter, copy-number toast.
 - Site-wide: **Sunset scroll** (colour shifts dawn to dusk with scroll: progress bar, glow, pour bar), **Pour scroll** (desktop liquid-fill bar on the right edge), **Flashlight mode** (desktop 🔦 header button, Esc to exit), **Follow text** (cursor ring labelled "View" over photos and the active carousel photo), **Liquid glass** (frosted, highlight-edged dock, toast, chips, theme/language buttons, carousel and hero pause buttons), light/dark theme, Swahili/English toggle (English default), scroll progress, back-to-top, view transitions, print styles, skip link, breadcrumbs, custom 404 with **Glass shatter** (tap the pane).
+
+- **Mobile pass (v9):** closed menu is now truly hidden (`visibility:hidden` plus slide, fixes links showing over the hero on some phones); full-height menu sheet with staggered links and quick actions (Call us, Directions, Share, Save contact as a vCard); page scroll locks while the menu is open; bottom Book button slides away when the closing section, footer or booking form is on screen; swipe left/right on the hero to change photo; light haptic tick on key taps (Android); logo no longer wraps on small phones; balanced headings; installable "Add to home screen" (`manifest.webmanifest` + icons in `assets/icons`, standalone display). Performance cost: tiny CSS/JS only, no new libraries or requests besides the manifest and icons.
 
 **Not built yet (good next picks):**
 - **Book flip** (page-turn): best placed as a 3-page "welcome booklet" on Guest info (arrival, house details, nearby), using CSS 3D `rotateY` with `backface-visibility:hidden`, tap/arrow/keyboard to turn, static stack on phones with reduced motion. Do not use it for fake guest reviews.

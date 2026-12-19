@@ -1,0 +1,24 @@
+{
+ "name": "Pleasant Comfort Accommodation",
+ "short_name": "Pleasant Comfort",
+ "description": "Rooms in Kimana. Ask, choose and book in one WhatsApp chat.",
+ "start_url": "index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fff7f9",
+ "theme_color": "#c80048",
+ "icons": [
+  {
+   "src": "assets/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "assets/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
