@@ -47,4 +47,13 @@ lb.addEventListener("click",function(e){if(e.target===lb)lb.close()})}
 var rs=$("#room"),rp=$("#rp");
 if(rs&&rp){var RP={"Budget Single Room":["teal","Bed with teal and black print cover and net by the window"],"Budget Double Room":["double","White-linen double bed with wooden headboard"],"Family Room":["colour","Bright room with blue walls and a patterned bed cover"],"Not sure yet":["check","Bed with check-pattern cover and white pillows"]};
 rs.addEventListener("change",function(){var r=RP[rs.value];rp.src="assets/img/"+r[0]+".jpg";rp.alt=r[1]+" at Pleasant Comfort Guest House, Kimana";$("#rpc").textContent=rs.value})}
+
+$$("[data-count]").forEach(function(el){var n=+el.dataset.count;if(rm)return;el.textContent="0";var c=new IntersectionObserver(function(es){if(es[0].isIntersecting){c.disconnect();var t0=performance.now();(function st(t){var p=Math.min((t-t0)/1200,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)})(t0)}});c.observe(el)});
+var ws=$("[data-words]");
+if(ws){var wd=ws.textContent.trim().split(/\s+/);var full=ws.textContent.trim();ws.innerHTML='<span class="sr">'+full+"</span>"+wd.map(function(w){return'<span aria-hidden="true">'+w+" </span>"}).join("");var sp=$$("span[aria-hidden]",ws);
+var upd=function(){var r=ws.getBoundingClientRect(),p=(innerHeight*.85-r.top)/(innerHeight*.5+r.height);p=Math.max(0,Math.min(1,p));var k=rm?sp.length:Math.round(p*sp.length);sp.forEach(function(s,i){s.classList.toggle("on",i<k)})};
+addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd()}
+if(fine&&!rm){var ring=document.createElement("div");ring.className="ring";ring.setAttribute("aria-hidden","true");document.body.appendChild(ring);var rx=0,ry=0,tx=0,ty=0;
+addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;ring.style.opacity=1;var z=e.target.closest&&e.target.closest("img.z,.pn");ring.classList.toggle("big",!!z);ring.textContent=z?"View":""});
+(function lp(){rx+=(tx-rx)*.2;ry+=(ty-ry)*.2;ring.style.transform="translate("+(rx-ring.offsetWidth/2)+"px,"+(ry-ring.offsetHeight/2)+"px)";requestAnimationFrame(lp)})()}
 })();

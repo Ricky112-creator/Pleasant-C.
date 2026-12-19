@@ -111,3 +111,23 @@ img{background:var(--line)}
 @media (min-width:761px){.topbtn{bottom:1.5rem}}
 nav a{background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 2px no-repeat;transition:background-size .35s var(--ease)}
 nav a:hover{background-size:100% 2px}
+
+/* v4 award pass */
+.stats .grid{grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));text-align:center}
+.stats b{display:block;font:500 clamp(2.6rem,7vw,5rem) Georgia,serif;color:var(--acc);line-height:1}
+.stats span{color:var(--mut);font-size:.95rem}
+.statement{padding-block:clamp(3rem,8vw,6rem)}
+.wordscroll{font:500 clamp(1.9rem,5.2vw,3.8rem)/1.15 Georgia,serif;letter-spacing:-.02em;max-width:52rem}
+.wordscroll span{opacity:.5;transition:opacity .35s var(--ease)}.wordscroll span.on{opacity:1}
+header{view-transition-name:hdr}
+@media (prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtout .3s var(--ease) both}
+::view-transition-new(root){animation:vtin .55s var(--ease) both}
+@keyframes vtout{to{opacity:0;transform:scale(.99)}}@keyframes vtin{from{opacity:0;transform:translateY(14px)}}
+.hero .bg,.banner .bg{animation:kb 20s ease-out both}@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}}
+.ring{position:fixed;left:0;top:0;width:34px;height:34px;border:2px solid var(--acc);border-radius:50%;pointer-events:none;z-index:70;display:grid;place-items:center;font:600 .7rem system-ui,sans-serif;color:var(--on);transition:width .25s var(--ease),height .25s var(--ease),background .25s,opacity .2s;opacity:0}
+.ring.big{width:70px;height:70px;background:var(--acc)}
+@media (hover:none),(prefers-reduced-motion:reduce){.ring{display:none}}
+.h3{font-size:1.6rem;margin-bottom:.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
