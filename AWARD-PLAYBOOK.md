@@ -67,10 +67,10 @@
 - Book: WhatsApp quick-question **chips**, form that opens a prefilled WhatsApp message, nights counter, copy-number toast.
 - Site-wide: **Sunset scroll** (colour shifts dawn to dusk with scroll: progress bar, glow, pour bar), **Pour scroll** (desktop liquid-fill bar on the right edge), **Flashlight mode** (desktop 🔦 header button, Esc to exit), **Follow text** (cursor ring labelled "View" over photos and the active carousel photo), **Liquid glass** (frosted, highlight-edged dock, toast, chips, theme/language buttons, carousel and hero pause buttons), light/dark theme, Swahili/English toggle (English default), scroll progress, back-to-top, view transitions, print styles, skip link, breadcrumbs, custom 404 with **Glass shatter** (tap the pane).
 
+- **Book flip (v10):** "Your welcome booklet" on Guest info: cover, Arriving, In your room, Around Kimana, Need anything? Page-turn animation, swipe, arrows, status line for screen readers, Swahili, reduced-motion instant swap, no-JS and print show all pages stacked.
 - **Mobile pass (v9):** closed menu is now truly hidden (`visibility:hidden` plus slide, fixes links showing over the hero on some phones); full-height menu sheet with staggered links and quick actions (Call us, Directions, Share, Save contact as a vCard); page scroll locks while the menu is open; bottom Book button slides away when the closing section, footer or booking form is on screen; swipe left/right on the hero to change photo; light haptic tick on key taps (Android); logo no longer wraps on small phones; balanced headings; installable "Add to home screen" (`manifest.webmanifest` + icons in `assets/icons`, standalone display). Performance cost: tiny CSS/JS only, no new libraries or requests besides the manifest and icons.
 
 **Not built yet (good next picks):**
-- **Book flip** (page-turn): best placed as a 3-page "welcome booklet" on Guest info (arrival, house details, nearby), using CSS 3D `rotateY` with `backface-visibility:hidden`, tap/arrow/keyboard to turn, static stack on phones with reduced motion. Do not use it for fake guest reviews.
 - Real-photo upgrades: hero video clips, building and sign shots, then liquid distortion and particle portrait become viable.
 - Swahili alt text and aria-labels for photos.
 - Terms/refund pages: **wait for the owner's real policy**.
@@ -260,7 +260,7 @@ For desktop (1440x900) and phone (390x800, touch):
 | Pond ripple | Concentric rings expanding from the click or tap point (CSS scale, no canvas) | Hero, banners, CTA | Built |
 | Sunset scroll | Page accent colour shifts through dawn, coral, magenta, dusk with scroll progress via a CSS variable | Progress bar, glow, pour bar | Built |
 | Follow text | A label that follows the cursor ("View", "Drag", "Book") | Over photos and the carousel | Built (extends existing ring) |
-| Book flip | Page-turn component (CSS 3D, backface hidden, shadow on fold) | Guest info "welcome booklet" | Not built |
+| Book flip | Page-turn component: CSS 3D `rotateY` leaves hinged on the left edge, spine shadow, visibility/inert on hidden pages, buttons + swipe + arrow keys, stacked static fallback without JS and in print | Guest info "welcome booklet" (5 pages, only facts already on the site) | Built |
 | Liquid glass | Frosted glass with blur, saturation, light edge highlight and soft shadow; optional SVG refraction for Chromium | Dock, toast, chips, floating buttons | Built (CSS version) |
 
 **Relatives to pull from later** (same families): ice-crack / paper-tear transitions (shatter); aurora and mesh-gradient backgrounds (silk); spotlight and night-vision reveals (flashlight); tide / liquid-fill progress (pour); water caustics and droplet distortion (ripple); day-night cycle and time-of-day theming (sunset); cursor labels and text-on-cursor trail (follow text); page curl and magazine flip (book flip); frosted lens and magnifier refraction (liquid glass).

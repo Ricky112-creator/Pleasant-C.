@@ -246,3 +246,25 @@ body.mo .dock,body.mo .topbtn{transform:translateY(130%)}
 }
 @media (max-width:380px){header .theme{width:2.2rem;height:2.2rem}.menu{padding-inline:.7rem}}
 @media (prefers-reduced-motion:reduce){nav>a,.mact{opacity:1;transform:none;transition:none}}
+
+/* v10 book flip */
+.book .leaf{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-bottom:1rem;overflow:hidden;position:relative}
+.book .face{width:100%;padding:1.8rem 1.6rem;position:relative}
+.book .face p{margin:.6rem 0}
+.book .face .btn{margin-top:.8rem}
+.book .pg{position:absolute;top:1rem;right:1.2rem;font:500 .85rem Georgia,serif;color:var(--mut)}
+.book .leaf.cover{background:linear-gradient(135deg,var(--acc),var(--gold));color:var(--on);border-color:transparent}
+.book .cover .eyebrow,.book .cover p{color:inherit}.book .cover .h3{font-size:2rem}
+.book .cover .hint{font-size:.95rem;opacity:.92;margin-top:1.6rem}
+.book .face a:not(.btn){color:var(--acc)}
+.book.on .leaves{position:relative;max-width:30rem;margin:0 auto;perspective:1700px;height:24rem}
+.book.on .leaves::before{content:"";position:absolute;inset:7px -7px -7px 7px;border-radius:18px;background:var(--line);z-index:0}
+.book.on .leaf{position:absolute;inset:0;margin:0;display:flex;align-items:center;transform-origin:0 50%;-webkit-backface-visibility:hidden;backface-visibility:hidden;visibility:hidden;z-index:calc(20 - var(--i,0));box-shadow:0 16px 32px -20px rgba(0,0,0,.5);transition:transform .95s cubic-bezier(.55,.05,.2,1),opacity .5s .45s,visibility 0s .95s}
+.book.on .leaf::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,0) 10%,rgba(0,0,0,0) 90%,rgba(0,0,0,.06))}
+.book.on .leaf.cur,.book.on .leaf.nxt{visibility:visible;transition-delay:0s,0s,0s}
+.book.on .leaf.turned{transform:rotateY(-160deg);opacity:0}
+.book.on .leaf.cur.peek{transform:rotateY(-16deg)}
+.bk-ctl{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1.4rem}
+.c3-b:disabled{opacity:.35;cursor:default}
+@media (prefers-reduced-motion:reduce){.book.on .leaf{transition:none}}
+@media print{.book.on .leaves{height:auto!important;perspective:none}.book.on .leaves::before{display:none}.book.on .leaf{position:static;visibility:visible!important;opacity:1!important;transform:none!important;margin-bottom:1rem}.bk-ctl{display:none}}
