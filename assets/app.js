@@ -192,9 +192,11 @@ if(navigator.share||navigator.clipboard)defs.splice(2,0,["b","Share"]);
 var labs=[];defs.forEach(function(d){var e=document.createElement(d[0]==="a"?"a":"button");if(d[0]==="a"){e.href=d[2];if(d[2].indexOf("http")===0){e.target="_blank";e.rel="noopener"}}else e.type="button";e.dataset.k=d[1];e.textContent=tr(d[1]);labs.push(e);box.appendChild(e);
 if(d[1]==="Share")e.addEventListener("click",function(){var u=location.origin+location.pathname.replace(/[^\/]*$/,"");if(navigator.share)navigator.share({title:"Pleasant Comfort Accommodation, Kimana",text:"Rooms in Kimana. Book in one WhatsApp chat.",url:u}).catch(function(){});else navigator.clipboard.writeText(u).then(function(){toast("Link copied")})});
 if(d[1]==="Save contact")e.addEventListener("click",function(){var v="BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Pleasant Comfort Accommodation\r\nORG:Pleasant Comfort Accommodation\r\nTEL;TYPE=CELL:+254725153212\r\nTEL;TYPE=CELL:+254713052011\r\nADR;TYPE=WORK:;;Kimana;Kajiado County;;;Kenya\r\nURL:"+location.origin+"/\r\nEND:VCARD\r\n",a=document.createElement("a");a.href=URL.createObjectURL(new Blob([v],{type:"text/vcard"}));a.download="Pleasant-Comfort.vcf";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)})});
-nv.appendChild(box);
+var sh=document.createElement("div");sh.id="sheet";var KEYS=["Home","Rooms","Guest info","Book"];
+$$("nav>a").forEach(function(a,i){var l=a.cloneNode(true);l.textContent=tr(KEYS[i]||a.textContent);l.dataset.k=KEYS[i]||a.textContent;l.style.setProperty("--i",i);labs.push(l);sh.appendChild(l);l.addEventListener("click",function(){if(nv.classList.contains("open"))mb.click()})});
+sh.appendChild(box);document.body.appendChild(sh);
 var _sl=setLang;setLang=function(l,s){_sl(l,s);labs.forEach(function(e){e.textContent=tr(e.dataset.k)})};
-function sync(){document.body.classList.toggle("mo",nv.classList.contains("open"))}
+function sync(){var o=nv.classList.contains("open");document.body.classList.toggle("mo",o);sh.classList.toggle("open",o)}
 if(mb){mb.addEventListener("click",sync);$$("nav>a").forEach(function(a){a.addEventListener("click",function(){setTimeout(sync,0)})})}
 var buzz=function(){if(navigator.vibrate&&!rm)navigator.vibrate(8)};
 document.addEventListener("pointerdown",function(e){if(e.pointerType==="touch"&&e.target.closest&&e.target.closest(".btn,.chip,.menu,.theme,.pn,.c3-b,.chap .c,.chap .cp"))buzz()},{passive:true});
@@ -203,26 +205,37 @@ var hh=$(".hero");if(hh&&typeof show==="function"){var x0=null,y0=0;hh.addEventL
 hh.addEventListener("pointerup",function(e){if(x0===null)return;var dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6){buzz();show((cur+(dx<0?1:-1)+SL.length)%SL.length)}});hh.addEventListener("pointercancel",function(){x0=null})}
 })();
 
-/* v10 book flip */
+/* v11 real book */
 (function(){var o={"Your welcome booklet": "Kijitabu chako cha karibu", "Turn the pages. Everything you need before and during your stay.": "Geuza kurasa. Kila unachohitaji kabla na wakati wa kukaa kwako.", "Welcome": "Karibu", "Tap, swipe or use the arrow keys to turn the page.": "Gusa, telezesha au tumia vitufe vya mshale kugeuza ukurasa.", "Arriving": "Kufika", "In your room": "Chumbani mwako", "Around Kimana": "Karibu na Kimana", "Need anything?": "Unahitaji chochote?", "Previous page": "Ukurasa uliotangulia", "Next page": "Ukurasa unaofuata"};for(var k in o)SW[k]=o[k]})();
 (function(){
-var bk=$(".book");if(!bk)return;var lv=$(".leaves",bk),ls=$$(".leaf",lv),N=ls.length,cur=0;
+var bk=$(".book");if(!bk)return;var lv=$(".leaves",bk),ls=$$(".leaf",lv),N=ls.length,cur=0,mq=matchMedia("(min-width:900px)");
 bk.classList.add("on");
+var eL=document.createElement("span"),eR=document.createElement("span");eL.className="eg l";eR.className="eg r";eL.setAttribute("aria-hidden","true");eR.setAttribute("aria-hidden","true");lv.appendChild(eL);lv.appendChild(eR);
 var ctl=document.createElement("div");ctl.className="bk-ctl";
 var pv=document.createElement("button"),nx=document.createElement("button"),st=document.createElement("span");
 pv.type=nx.type="button";pv.className=nx.className="c3-b";pv.textContent="←";nx.textContent="→";st.className="c3-n";st.setAttribute("role","status");st.setAttribute("aria-live","polite");
 ctl.appendChild(pv);ctl.appendChild(st);ctl.appendChild(nx);bk.appendChild(ctl);
-function size(){var m=0;ls.forEach(function(l){m=Math.max(m,$(".face",l).offsetHeight)});lv.style.height=Math.max(m,300)+"px"}
-function render(){ls.forEach(function(l,i){l.classList.toggle("turned",i<cur);l.classList.toggle("cur",i===cur);l.classList.toggle("nxt",i===cur+1);if(i===cur){l.removeAttribute("inert");l.removeAttribute("aria-hidden")}else{l.setAttribute("inert","");l.setAttribute("aria-hidden","true")}});
+function size(){var m=0;ls.forEach(function(l){var f=$(".face",l),cs=getComputedStyle(f);m=Math.max(m,$(".fc",l).offsetHeight+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom))});lv.style.height=Math.max(m,mq.matches?480:300)+"px"}
+function render(){ls.forEach(function(l,i){l.classList.toggle("turned",i<cur);l.classList.toggle("cur",i===cur);if(i===cur){l.removeAttribute("inert");l.removeAttribute("aria-hidden")}else{l.setAttribute("inert","");l.setAttribute("aria-hidden","true")}});
+lv.classList.toggle("open",cur>0);lv.style.setProperty("--kl",cur);lv.style.setProperty("--kr",N-1-cur);
 st.textContent=tr("Page "+(cur+1)+" of "+N+": "+ls[cur].dataset.t);pv.disabled=cur===0;nx.disabled=cur===N-1;
 pv.setAttribute("aria-label",tr("Previous page"));nx.setAttribute("aria-label",tr("Next page"))}
 function go(d){var n=cur+d;if(n<0||n>=N)return;cur=n;render()}
 pv.addEventListener("click",function(){go(-1)});nx.addEventListener("click",function(){go(1)});
 bk.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){go(1)}else if(e.key==="ArrowLeft"){go(-1)}});
-var sx=null,sy=0;lv.addEventListener("pointerdown",function(e){sx=e.clientX;sy=e.clientY});
-lv.addEventListener("pointerup",function(e){if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)go(dx<0?1:-1)});
-lv.addEventListener("pointercancel",function(){sx=null});
 lv.style.touchAction="pan-y";
+var dr=null,skip=false;
+lv.addEventListener("pointerdown",function(e){if(e.button>0||(e.target.closest&&e.target.closest("a,button")))return;var r=lv.getBoundingClientRect();dr={x:e.clientX,y:e.clientY,w:r.width,right:e.clientX>r.left+r.width/2,m:false,dir:0,el:null,p:0}});
+lv.addEventListener("pointermove",function(e){if(!dr)return;var dx=e.clientX-dr.x,dy=e.clientY-dr.y;
+if(!dr.m){if(Math.abs(dx)<8)return;if(Math.abs(dy)>Math.abs(dx)){dr=null;return}
+var sp=mq.matches,dir=dx<0?1:-1;if(sp&&((dir===1&&!dr.right)||(dir===-1&&dr.right))){dr=null;return}
+if((dir===1&&cur>=N-1)||(dir===-1&&cur<=0)){dr=null;return}
+dr.dir=dir;dr.el=dir===1?ls[cur]:ls[cur-1];dr.m=true;dr.el.style.transition="none";lv.classList.add("drag");try{lv.setPointerCapture(e.pointerId)}catch(_){}}
+var span=mq.matches?dr.w/2*1.1:dr.w*.9,p=Math.max(0,Math.min(1,Math.abs(dx)/span));dr.p=p;
+dr.el.style.transform="rotateY("+(dr.dir===1?-180*p:-180*(1-p))+"deg)"});
+function end(){if(!dr)return;var d=dr;dr=null;if(!d.m)return;lv.classList.remove("drag");skip=true;setTimeout(function(){skip=false},80);var el=d.el;el.style.transition="";el.style.transform="";if(d.p>.28)go(d.dir);else render()}
+lv.addEventListener("pointerup",end);lv.addEventListener("pointercancel",end);
+lv.addEventListener("click",function(e){if(skip||!mq.matches||(e.target.closest&&e.target.closest("a,button")))return;var r=lv.getBoundingClientRect();go(e.clientX>r.left+r.width/2?1:-1)});
 var _sl2=setLang;setLang=function(l,s){_sl2(l,s);size();render()};
 size();render();addEventListener("resize",size);addEventListener("load",size);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);
 if(!rm&&window.IntersectionObserver){var once=new IntersectionObserver(function(es){if(es[0].isIntersecting){once.disconnect();var c0=ls[0];if(cur===0){c0.classList.add("peek");setTimeout(function(){c0.classList.remove("peek")},1100)}}},{threshold:.6});once.observe(lv)}
