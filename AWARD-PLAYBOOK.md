@@ -48,6 +48,9 @@
 
 ## 4. Quality bar for every effect
 
+- **Theme follows the visitor's device setting by default** (light or dark); the theme button overrides it and the choice is remembered in their browser. This is the owner's decision: do not force light or dark as the default unless told to.
+- **Top-level variable names in `assets/app.js` are shared across every block.** A reused `cur` once silently broke the theme button for weeks. Before adding a top-level `var`, search the file for the name; wrap new code in its own `(function(){ ... })();`; and always click-test every existing button after changes, not only the new feature.
+
 - **Never build overlays inside the sticky header** (it has backdrop-filter and a view-transition-name, which can clip or re-anchor fixed children on some phones). Append overlays to `body`.
 - **Real-object rule:** if an effect imitates a physical object (book, glass, paper), things must not fade out to disappear; they move, stack and rest where they would physically be.
 - **Mobile first check:** every change must be tested at 390x844 and 360x740 with touch, with no horizontal overflow. Anything hidden must be hidden with `visibility:hidden` as well as a transform, so it can never leak onto the page or into the tab order.

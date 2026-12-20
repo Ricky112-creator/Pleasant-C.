@@ -62,8 +62,8 @@ addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;ring.style.
 
 $$(".btn").forEach(function(b){if(b.children.length)return;var t=b.textContent;b.innerHTML='<span class="rl"><span>'+t+'</span><span aria-hidden="true">'+t+"</span></span>"});
 var tg=$(".theme");
-if(tg){var cur=function(){return document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")};var sy=function(){tg.setAttribute("aria-pressed",cur()==="dark")};sy();
-tg.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("pc-theme",n)}catch(e){}sy();toast(n==="dark"?"Dark theme":"Light theme")})}
+if(tg){var thCur=function(){return document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")};var thSy=function(){tg.setAttribute("aria-pressed",thCur()==="dark")};thSy();
+tg.addEventListener("click",function(){var n=thCur()==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("pc-theme",n)}catch(e){}thSy();toast(n==="dark"?"Dark theme":"Light theme")})}
 var cp=$("#copy");
 if(cp){cp.addEventListener("click",function(){var ok=function(){toast("Number copied: 0725 153 212")},no=function(){toast("Number: 0725 153 212")};try{navigator.clipboard.writeText("+254725153212").then(ok,no)}catch(e){no()}})}
 $$("[data-flip]").forEach(function(el){var fin=el.textContent;if(rm)return;var f=new IntersectionObserver(function(es){if(es[0].isIntersecting){f.disconnect();var n=0,t=setInterval(function(){n++;var o="";for(var i=0;i<fin.length;i++)o+=(fin[i]===":"||n>8+i*4)?fin[i]:Math.floor(Math.random()*10);el.textContent=o;if(n>8+fin.length*4){el.textContent=fin;clearInterval(t)}},50)}});f.observe(el)});
