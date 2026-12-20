@@ -254,4 +254,40 @@ var _sl2=setLang;setLang=function(l,s){_sl2(l,s);size();render()};
 size();render();if(canF&&window.IntersectionObserver&&!bk.classList.contains("noink")){var pre=new IntersectionObserver(function(es){if(es[0].isIntersecting){pre.disconnect();needFont().then(size)}},{rootMargin:"700px"});pre.observe(lv)}addEventListener("resize",size);addEventListener("load",size);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);
 if(!rm&&window.IntersectionObserver){var once=new IntersectionObserver(function(es){if(es[0].isIntersecting){once.disconnect();inkOn=true;ink(cur);var c0=ls[0];if(cur===0){c0.classList.add("peek");setTimeout(function(){c0.classList.remove("peek")},1100)}}},{threshold:.6});once.observe(lv)}
 })();
+/* v13 award finish */
+(function(){
+var K13=[["Rest","Pumzika"],["Comfort","Starehe"],["Kimana","Kimana"],["Mountain views","Mandhari ya milima"],["Free WiFi","WiFi bila malipo"],["Secure parking","Maegesho salama"],["Amboseli","Amboseli"],["About 43 km, not to scale.","Takriban km 43, si kwa kipimo halisi."]];
+K13.forEach(function(p){if(!SW[p[0]])SW[p[0]=="Rest"?"Rest":p[0]]=p[1]});
+var ALT13={"Bed with check-pattern cover and white pillows at Pleasant Comfort Accommodation, Kimana": "Kitanda chenye shuka ya mistari ya mraba na mito myeupe, Pleasant Comfort Accommodation, Kimana", "Bed with teal and black print cover at Pleasant Comfort Accommodation, Kimana": "Kitanda chenye shuka ya michoro ya kijani-samawati na nyeusi, Pleasant Comfort Accommodation, Kimana", "Bed with teal and black print cover, white pillows and net by the window, Pleasant Comfort Accommodation, Kimana": "Kitanda chenye shuka ya michoro ya kijani-samawati na nyeusi, mito myeupe na chandarua karibu na dirisha, Pleasant Comfort Accommodation, Kimana", "Bright room with blue walls and a patterned bed cover at Pleasant Comfort Accommodation, Kimana": "Chumba angavu chenye kuta za buluu na shuka yenye michoro, Pleasant Comfort Accommodation, Kimana", "Clean private bathroom with toilet and red slippers at Pleasant Comfort Accommodation, Kimana": "Bafu safi la kujitegemea lenye choo na makubadhi mekundu, Pleasant Comfort Accommodation, Kimana", "Pink railed upper-floor walkway of Pleasant Comfort Accommodation, Kimana, Kenya": "Njia ya ghorofa ya juu yenye reli za waridi ya Pleasant Comfort Accommodation, Kimana, Kenya", "Tiled washbasin counter in a guest room at Pleasant Comfort Accommodation, Kimana": "Kaunta ya sinki la kunawia yenye vigae katika chumba cha wageni, Pleasant Comfort Accommodation, Kimana", "White-linen double bed with wooden headboard at Pleasant Comfort Accommodation, Kimana, Kenya": "Kitanda cha watu wawili chenye mashuka meupe na ubao wa mbao kichwani, Pleasant Comfort Accommodation, Kimana, Kenya"};
+var im13=$$("img[alt]").filter(function(i){return ALT13[i.alt]});im13.forEach(function(i){i._en13=i.alt});
+var rl13=$(".route"),rlab=rl13?rl13.getAttribute("aria-label"):"";
+var RSW="Njia ya mchoro kutoka Kimana hadi Hifadhi ya Taifa ya Amboseli, takriban km 43, si kwa kipimo halisi";
+function lang13(l){
+im13.forEach(function(i){i.alt=l==="sw"?ALT13[i._en13]:i._en13});
+$$("[data-tr]").forEach(function(e){e.textContent=tr(e.getAttribute("data-tr"))});
+if(rl13)rl13.setAttribute("aria-label",l==="sw"?RSW:rlab);
+if(typeof mqBuild13==="function")mqBuild13()}
+var mqBuild13=null;
+/* kinetic marquee: drifts, speeds up and skews with scroll velocity; one loop, only while visible */
+var mh=$(".statement");
+if(mh&&!rm&&window.IntersectionObserver){
+var mq=document.createElement("div");mq.className="kmq";mq.setAttribute("aria-hidden","true");
+var mt=document.createElement("div");mt.className="kmq-t";mq.appendChild(mt);mh.parentNode.insertBefore(mq,mh);
+var WORDS=["Rest","Comfort","Kimana","Mountain views","Free WiFi","Secure parking"],setW=0,mx=0,vis=false,raf=0,ly=scrollY,vs=0;
+mqBuild13=function(){var h="";for(var r=0;r<4;r++)WORDS.forEach(function(w){h+="<span>"+tr(w)+"</span><i></i>"});mt.innerHTML=h;setW=mt.scrollWidth/4;mx=0};
+mqBuild13();addEventListener("resize",function(){setW=mt.scrollWidth/4});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setW=mt.scrollWidth/4});
+function tick(){raf=0;if(!vis||document.hidden)return;var y=scrollY,v=y-ly;ly=y;vs+=(v-vs)*.12;
+mx-=.7+Math.min(Math.abs(vs),60)*.35;if(setW&&mx<=-setW)mx+=setW;
+var sk=Math.max(-9,Math.min(9,vs*.3));mt.style.transform="translate3d("+mx.toFixed(1)+"px,0,0) skewX("+sk.toFixed(2)+"deg)";raf=requestAnimationFrame(tick)}
+var mio=new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!raf){ly=scrollY;raf=requestAnimationFrame(tick)}},{rootMargin:"80px"});mio.observe(mq);
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&vis&&!raf)raf=requestAnimationFrame(tick)})}
+/* holographic photo tilt with glare: desktop pointer only */
+if(fine&&!rm&&matchMedia("(min-width:900px)").matches){
+$$(".card .ph").forEach(function(p){var f=0,ev=null;
+p.addEventListener("pointermove",function(e){ev=e;if(f)return;f=requestAnimationFrame(function(){f=0;var r=p.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
+p.style.setProperty("--tx",((.5-y)*9).toFixed(2)+"deg");p.style.setProperty("--ty",((x-.5)*11).toFixed(2)+"deg");p.style.setProperty("--mx",(x*100).toFixed(1)+"%");p.style.setProperty("--my",(y*100).toFixed(1)+"%");p.classList.add("holo")})});
+p.addEventListener("pointerleave",function(){cancelAnimationFrame(f);f=0;p.classList.remove("holo");["--tx","--ty"].forEach(function(k){p.style.removeProperty(k)})})})}
+var _sl13=setLang;setLang=function(l,s){_sl13(l,s);lang13(l)};lang13(LANG);
+})();
 })();

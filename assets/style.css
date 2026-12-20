@@ -364,3 +364,33 @@ body.mo .topbtn{opacity:0!important;pointer-events:none!important}
 @media print{.book .wi{opacity:1!important;animation:none!important;clip-path:none!important}.book .wr{clip-path:none!important;animation:none!important}.nib{display:none}}
 .book .pol figcaption{font-family:Caveat,"Segoe Script","Bradley Hand",Georgia,cursive;font-style:normal;font-weight:500;font-size:1.45rem;bottom:.4rem}
 .book .pol.m figcaption{font-size:1.2rem}
+
+/* v13 award finish: kinetic marquee, holographic photo tilt, route line-draw, masked headings */
+.kmq{overflow:hidden;padding-block:clamp(1.2rem,3vw,2.2rem);border-block:1px solid var(--line);user-select:none;contain:paint}
+.kmq-t{display:flex;width:max-content;gap:0;white-space:nowrap;will-change:transform;font:clamp(2.2rem,7vw,5.2rem)/1.1 Georgia,serif;letter-spacing:-.01em}
+.kmq-t span{padding-inline:clamp(.8rem,2vw,1.6rem);color:var(--fg)}
+.kmq-t span:nth-of-type(even){color:transparent;-webkit-text-stroke:1.2px var(--fg)}
+.kmq-t i{align-self:center;width:.45em;height:.45em;border-radius:50%;background:var(--acc);flex:none;font-size:inherit}
+@supports not (-webkit-text-stroke:1px #000){.kmq-t span:nth-of-type(even){color:var(--acc)}}
+.route{display:flex;align-items:center;gap:.7rem;margin-top:1.1rem;font-size:.85rem;color:var(--mut)}
+.route svg{flex:1;min-width:0;height:28px;overflow:visible}
+.route path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.route .rt-base{stroke:var(--line);stroke-width:2;stroke-dasharray:2 6}
+.route .rt-line{stroke:var(--acc);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:0}
+.route span{position:relative;font-weight:600;color:var(--fg)}
+.route span::before{content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--acc);margin-right:.4rem;vertical-align:.05em}
+.rt-n{font-size:.8rem;color:var(--mut);margin:.5rem 0 0}
+@media (prefers-reduced-motion:no-preference){
+.js .route .rt-line{stroke-dashoffset:1}
+.js .rv.in .route .rt-line{stroke-dashoffset:0;transition:stroke-dashoffset 2s var(--ease) .35s}
+.js h2.rv{clip-path:inset(0 0 100% 0);transition:opacity .8s var(--ease),transform .9s var(--ease),clip-path 1.1s var(--ease)}
+.js h2.rv.in{clip-path:inset(-14% -4% -14% -4%)}
+}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){
+.ph{transition:transform .5s var(--ease),box-shadow .5s var(--ease);will-change:auto}
+.ph.holo{transform:perspective(800px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) scale(1.015);transition:transform .08s linear,box-shadow .3s;box-shadow:0 22px 34px -14px rgba(0,0,0,.4)}
+.ph::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .35s;mix-blend-mode:soft-light;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),transparent 48%),linear-gradient(115deg,transparent 30%,rgba(255,110,170,.28) 44%,rgba(110,200,255,.28) 56%,transparent 70%)}
+.ph.holo::before{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){.kmq{display:none}}
+@media print{.kmq{display:none}.js h2.rv{clip-path:none!important}.route .rt-line{stroke-dashoffset:0!important}}
