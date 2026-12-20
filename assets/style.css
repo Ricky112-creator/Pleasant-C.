@@ -339,8 +339,8 @@ body.mo .topbtn{opacity:0!important;pointer-events:none!important}
 .book .cover .face{--ink:currentColor}
 .wrp{position:relative;display:inline-block}
 .nib{position:absolute;left:0;top:55%;width:0;height:0;pointer-events:none;opacity:0}
-.nib i{position:absolute;left:-.2rem;top:-.15rem;width:.7rem;height:.7rem;background:var(--acc);border-radius:0 50% 50% 50%;transform:rotate(-40deg);box-shadow:0 0 0 2px rgba(255,255,255,.75),0 3px 6px rgba(0,0,0,.3)}
-.book .cover .nib i{background:#fff;box-shadow:0 3px 6px rgba(0,0,0,.35)}
+.nib i{position:absolute;left:-.9rem;top:-3.7rem;width:1.8rem;height:3.7rem;background:url(pen.svg) center/100% 100% no-repeat;border-radius:0;transform:rotate(32deg);transform-origin:50% 100%;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.35))}
+
 .book.on .wr{display:inline-block;clip-path:inset(-20% 100% -20% -3%)}
 .book.on .face .wi,.book.on .back .wi{opacity:0}
 .book.on .leaf.inked .wr{animation:wr var(--t,1s) cubic-bezier(.4,.5,.3,1) var(--dl,0s) both}
@@ -353,7 +353,7 @@ body.mo .topbtn{opacity:0!important;pointer-events:none!important}
 @keyframes wr{to{clip-path:inset(-20% -3% -20% -3%)}}
 @keyframes nibx{from{translate:0 0}to{translate:var(--w,0px) 0}}
 @keyframes nibo{0%{opacity:0}6%{opacity:1}94%{opacity:1}100%{opacity:0}}
-@keyframes nibw{0%,100%{transform:rotate(-40deg) translateY(0)}50%{transform:rotate(-32deg) translateY(-.18rem)}}
+@keyframes nibw{0%,100%{transform:rotate(32deg) translateY(0)}50%{transform:rotate(26deg) translateY(-.12rem)}}
 @keyframes wi{from{opacity:0;clip-path:inset(-8% 100% -8% 0);color:var(--ink,inherit)}to{opacity:1;clip-path:inset(-8% -3% -8% 0)}}
 @keyframes wib{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes tk{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
