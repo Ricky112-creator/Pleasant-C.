@@ -66,7 +66,7 @@ if(tg){var thCur=function(){return document.documentElement.dataset.theme||(matc
 tg.addEventListener("click",function(){var n=thCur()==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("pc-theme",n)}catch(e){}thSy();toast(n==="dark"?"Dark theme":"Light theme")})}
 var cp=$("#copy");
 if(cp){cp.addEventListener("click",function(){var ok=function(){toast("Number copied: 0725 153 212")},no=function(){toast("Number: 0725 153 212")};try{navigator.clipboard.writeText("+254725153212").then(ok,no)}catch(e){no()}})}
-$$("[data-flip]").forEach(function(el){var fin=el.textContent;if(rm)return;var f=new IntersectionObserver(function(es){if(es[0].isIntersecting){f.disconnect();var n=0,t=setInterval(function(){n++;var o="";for(var i=0;i<fin.length;i++)o+=(fin[i]===":"||n>8+i*4)?fin[i]:Math.floor(Math.random()*10);el.textContent=o;if(n>8+fin.length*4){el.textContent=fin;clearInterval(t)}},50)}});f.observe(el)});
+$$("[data-flip]").forEach(function(el){var fin=el.textContent;if(rm||el.hasAttribute("data-sf"))return;var f=new IntersectionObserver(function(es){if(es[0].isIntersecting){f.disconnect();var n=0,t=setInterval(function(){n++;var o="";for(var i=0;i<fin.length;i++)o+=(fin[i]===":"||n>8+i*4)?fin[i]:Math.floor(Math.random()*10);el.textContent=o;if(n>8+fin.length*4){el.textContent=fin;clearInterval(t)}},50)}});f.observe(el)});
 if(introOn){var iv=document.createElement("div");iv.className="intro";iv.setAttribute("aria-hidden","true");iv.innerHTML="<span>Pleasant Comfort</span>";document.body.appendChild(iv);try{sessionStorage.setItem("pc-intro","1")}catch(e){}requestAnimationFrame(function(){requestAnimationFrame(function(){iv.classList.add("go")})});setTimeout(function(){iv.remove()},2000)}
 var hs=$("#hs");
 if(hs){var trk=$(".hs-track",hs),pin=false;
@@ -193,11 +193,11 @@ var labs=[];defs.forEach(function(d){var e=document.createElement(d[0]==="a"?"a"
 if(d[1]==="Share")e.addEventListener("click",function(){var u=location.origin+location.pathname.replace(/[^\/]*$/,"");if(navigator.share)navigator.share({title:"Pleasant Comfort Accommodation, Kimana",text:"Rooms in Kimana. Book in one WhatsApp chat.",url:u}).catch(function(){});else navigator.clipboard.writeText(u).then(function(){toast("Link copied")})});
 if(d[1]==="Save contact")e.addEventListener("click",function(){var v="BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Pleasant Comfort Accommodation\r\nORG:Pleasant Comfort Accommodation\r\nTEL;TYPE=CELL:+254725153212\r\nTEL;TYPE=CELL:+254713052011\r\nADR;TYPE=WORK:;;Kimana;Kajiado County;;;Kenya\r\nURL:"+location.origin+"/\r\nEND:VCARD\r\n",a=document.createElement("a");a.href=URL.createObjectURL(new Blob([v],{type:"text/vcard"}));a.download="Pleasant-Comfort.vcf";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)})});
 var sh=document.createElement("div");sh.id="sheet";var KEYS=["Home","Rooms","Guest info","Book"];
-$$("nav>a").forEach(function(a,i){var l=a.cloneNode(true);l.textContent=tr(KEYS[i]||a.textContent);l.dataset.k=KEYS[i]||a.textContent;l.style.setProperty("--i",i);labs.push(l);sh.appendChild(l);l.addEventListener("click",function(){if(nv.classList.contains("open"))mb.click()})});
+$$("#nav>a").forEach(function(a,i){var l=a.cloneNode(true);l.textContent=tr(KEYS[i]||a.textContent);l.dataset.k=KEYS[i]||a.textContent;l.style.setProperty("--i",i);labs.push(l);sh.appendChild(l);l.addEventListener("click",function(){if(nv.classList.contains("open"))mb.click()})});
 sh.appendChild(box);document.body.appendChild(sh);
 var _sl=setLang;setLang=function(l,s){_sl(l,s);labs.forEach(function(e){e.textContent=tr(e.dataset.k)})};
 function sync(){var o=nv.classList.contains("open");document.body.classList.toggle("mo",o);sh.classList.toggle("open",o)}
-if(mb){mb.addEventListener("click",sync);$$("nav>a").forEach(function(a){a.addEventListener("click",function(){setTimeout(sync,0)})})}
+if(mb){mb.addEventListener("click",sync);$$("#nav>a").forEach(function(a){a.addEventListener("click",function(){setTimeout(sync,0)})})}
 var buzz=function(){if(navigator.vibrate&&!rm)navigator.vibrate(8)};
 document.addEventListener("pointerdown",function(e){if(e.pointerType==="touch"&&e.target.closest&&e.target.closest(".btn,.chip,.menu,.theme,.pn,.c3-b,.chap .c,.chap .cp"))buzz()},{passive:true});
 var dk=$(".dock");if(dk&&window.IntersectionObserver){var seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target)});dk.classList.toggle("away",seen.size>0)});[".cta","footer","#enquiry"].forEach(function(s){var el=$(s);if(el)io.observe(el)})}
@@ -289,5 +289,45 @@ p.addEventListener("pointermove",function(e){ev=e;if(f)return;f=requestAnimation
 p.style.setProperty("--tx",((.5-y)*9).toFixed(2)+"deg");p.style.setProperty("--ty",((x-.5)*11).toFixed(2)+"deg");p.style.setProperty("--mx",(x*100).toFixed(1)+"%");p.style.setProperty("--my",(y*100).toFixed(1)+"%");p.classList.add("holo")})});
 p.addEventListener("pointerleave",function(){cancelAnimationFrame(f);f=0;p.classList.remove("holo");["--tx","--ty"].forEach(function(k){p.style.removeProperty(k)})})})}
 var _sl13=setLang;setLang=function(l,s){_sl13(l,s);lang13(l)};lang13(LANG);
+})();
+/* v14 */
+(function(){
+var K14=[["Your stay, step by step","Kukaa kwako, hatua kwa hatua"],["Arrive","Fika"],["Settle in","Jipumzishe"],["Stay connected","Endelea kuwasiliana"],["Check out","Kuondoka"],
+["Look for the pink building with a prominent sign in Kimana. Check-in is from 14:00, with free parking on the first floor behind iron gates.","Tafuta jengo la waridi lenye ubao mkubwa wa jina huko Kimana. Kuingia ni kuanzia 14:00, na maegesho ya bure ghorofa ya kwanza nyuma ya malango ya chuma."],
+["Air conditioning, a private bathroom with bath and shower, and free toiletries, bathrobes and slippers.","Kiyoyozi, bafu la kujitegemea lenye beseni na bafu ya kuoga, na vifaa vya usafi, majoho na makubadhi bila malipo."],
+["Free WiFi, a balcony with mountain views and non-smoking rooms. A first aid kit is on site.","WiFi bila malipo, roshani yenye mandhari ya milima na vyumba visivyoruhusu uvutaji sigara. Kuna kisanduku cha huduma ya kwanza hapa."],
+["Check-out is by 12:00. Airport pick-up is available for an extra charge, so ask when you book.","Kutoka ni kabla ya 12:00. Huduma ya kukuchukua uwanja wa ndege inapatikana kwa malipo ya ziada, uliza wakati wa kuweka nafasi."]];
+K14.forEach(function(p){if(!SW[p[0]])SW[p[0]]=p[1]});
+var doc14=document.documentElement;
+/* sun-to-moon orb riding the progress bar */
+if(!rm){var orb=document.createElement("div");orb.id="orb";orb.setAttribute("aria-hidden","true");document.body.appendChild(orb);var ot=false;
+var ou=function(){ot=false;var h=doc14.scrollHeight-innerHeight,p=h>0?Math.min(1,Math.max(0,scrollY/h)):0;orb.style.transform="translate3d("+(p*(innerWidth-14)).toFixed(1)+"px,0,0)";orb.classList.toggle("moon",p>.9)};
+addEventListener("scroll",function(){if(!ot){ot=true;requestAnimationFrame(ou)}},{passive:true});addEventListener("resize",ou);ou()}
+/* scroll-pinned story: photos land on a pile and stay (real-object rule); text swaps */
+var st=$("#stry");
+if(st&&!rm){var arts=$$(".st-s",st),pin=$(".st-pin",st);
+if(arts.length>1&&pin){var pile=document.createElement("div"),txs=document.createElement("div"),dots=document.createElement("div");pile.className="st-pile";txs.className="st-txs";dots.className="st-dots";dots.setAttribute("aria-hidden","true");
+var RR=[-3,2.5,-1.5,3.5],DX=["-4%","5%","-2%","4%"];
+var figs=arts.map(function(a,i){var f=$(".st-ph",a);f.style.setProperty("--r",RR[i%4]+"deg");f.style.setProperty("--dx",DX[i%4]);pile.appendChild(f);txs.appendChild(a);dots.appendChild(document.createElement("i"));return f});
+pin.appendChild(pile);pin.appendChild(txs);pin.appendChild(dots);st.style.setProperty("--sn",arts.length);st.classList.add("on");
+var dd=$$("i",dots),cs=-2,stk=false;
+var su=function(){stk=false;var r=st.getBoundingClientRect(),tot=r.height-innerHeight,p=tot>0?Math.min(.9999,Math.max(0,-r.top/tot)):0,i=r.top>innerHeight*.55?-1:Math.min(arts.length-1,Math.floor(p*arts.length));
+if(i===cs)return;cs=i;figs.forEach(function(f,k){f.className="st-ph "+(k<i?"done":k===i?"on":"pre")});arts.forEach(function(a,k){a.className="st-s "+(k<i?"done":k===i?"on":"pre")});dd.forEach(function(d,k){d.className=k===i?"on":""})};
+addEventListener("scroll",function(){if(!stk){stk=true;requestAnimationFrame(su)}},{passive:true});addEventListener("resize",su);su()}}
+/* split-flap board for the two times on Home */
+if(!rm&&window.IntersectionObserver&&Element.prototype.animate){
+$$("[data-sf]").forEach(function(el,n){var fin=el.textContent.trim(),cells=[];
+el.setAttribute("role","img");el.setAttribute("aria-label",fin);el.textContent="";el.classList.add("sf");
+for(var i=0;i<fin.length;i++){var ch=fin.charAt(i),c=document.createElement("span");c.setAttribute("aria-hidden","true");
+if(/\d/.test(ch)){c.className="sf-c";c.innerHTML='<span class="sf-h sf-t"><span>'+ch+'</span></span><span class="sf-h sf-b"><span>'+ch+'</span></span>';cells.push({c:c,t:+ch,v:+ch,top:c.children[0],bot:c.children[1]})}else{c.className="sf-c sep";c.textContent=ch}
+el.appendChild(c)}
+function flip(cl,next,done){var old=cl.v,ft=cl.top.cloneNode(true),fb=cl.bot.cloneNode(true);
+cl.top.firstChild.textContent=next;ft.firstChild.textContent=old;fb.firstChild.textContent=next;ft.classList.add("fl");fb.classList.add("fl");fb.style.transform="rotateX(90deg)";cl.c.appendChild(ft);cl.c.appendChild(fb);
+var a=ft.animate([{transform:"rotateX(0deg)"},{transform:"rotateX(-90deg)"}],{duration:70,easing:"ease-in",fill:"forwards"});
+a.onfinish=function(){var b=fb.animate([{transform:"rotateX(90deg)"},{transform:"rotateX(0deg)"}],{duration:90,easing:"ease-out",fill:"forwards"});b.onfinish=function(){cl.bot.firstChild.textContent=next;ft.remove();fb.remove();cl.v=next;done()}}}
+var io2=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io2.disconnect();
+cells.forEach(function(cl,i){var steps=5+i*3,left=steps;cl.v=(cl.t+10-steps)%10;cl.top.firstChild.textContent=cl.v;cl.bot.firstChild.textContent=cl.v;
+setTimeout(function(){(function nx(){if(left<=0)return;left--;flip(cl,(cl.v+1)%10,nx)})()},250+n*120+i*110)})},{threshold:.6});
+cells.forEach(function(cl){});io2.observe(el)})}
 })();
 })();
