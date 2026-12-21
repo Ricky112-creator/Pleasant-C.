@@ -441,3 +441,46 @@ body.mo .topbtn{opacity:0!important;pointer-events:none!important}
 .stats b.sf{font-size:clamp(2.1rem,4.6vw,3.6rem);gap:.06em}
 .stats .sf .sf-c:not(.sep){width:.68em}
 .stats b.sf{display:flex;width:max-content;max-width:100%;margin-inline:auto}
+
+/* v15 story atmosphere: aurora mood per step, ridges, sun to moon, ghost numerals. transform/opacity only */
+
+.story h2{position:relative;z-index:2}
+.st.on{margin-top:-18svh}
+.st.on .st-pin{isolation:isolate}
+.st-bg{position:absolute;top:0;bottom:0;left:0;width:100%;z-index:-1;pointer-events:none;overflow:hidden;contain:layout paint style}
+.st-bg .bs{position:absolute;inset:-12%;will-change:transform;animation:aur 28s ease-in-out infinite alternate;animation-play-state:paused}
+.st.live .st-bg .bs{animation-play-state:running}
+.st-bg .bs i{position:absolute;inset:0;opacity:0;transition:opacity 1.3s ease}
+.st-bg[data-s="0"] .s0,.st-bg[data-s="1"] .s1,.st-bg[data-s="2"] .s2,.st-bg[data-s="3"] .s3{opacity:1}
+.st-bg .s0{background:radial-gradient(60% 50% at 20% 30%,rgba(255,170,120,.38),transparent 70%),radial-gradient(50% 45% at 80% 20%,rgba(255,214,150,.32),transparent 70%),radial-gradient(60% 50% at 60% 85%,rgba(255,120,140,.22),transparent 70%)}
+.st-bg .s1{background:radial-gradient(60% 50% at 25% 35%,rgba(255,100,160,.34),transparent 70%),radial-gradient(50% 45% at 78% 25%,rgba(200,0,72,.18),transparent 70%),radial-gradient(60% 50% at 55% 85%,rgba(255,170,200,.3),transparent 70%)}
+.st-bg .s2{background:radial-gradient(60% 50% at 22% 30%,rgba(160,120,255,.3),transparent 70%),radial-gradient(50% 45% at 80% 28%,rgba(255,120,200,.26),transparent 70%),radial-gradient(60% 50% at 58% 85%,rgba(110,190,255,.2),transparent 70%)}
+.st-bg .s3{background:radial-gradient(60% 50% at 24% 30%,rgba(90,50,170,.34),transparent 70%),radial-gradient(50% 45% at 78% 22%,rgba(200,0,72,.2),transparent 70%),radial-gradient(60% 50% at 55% 85%,rgba(60,40,120,.28),transparent 70%)}
+@keyframes aur{from{transform:translate3d(-2%,0,0) scale(1.02)}to{transform:translate3d(3%,-2%,0) scale(1.09) rotate(1.5deg)}}
+.st-bg .bo i{position:absolute;right:11%;top:12%;width:clamp(9rem,20vw,16rem);aspect-ratio:1;border-radius:50%;will-change:transform,opacity;transition:opacity 1.2s ease}
+.st-bg .sun{background:radial-gradient(circle,#fff3c4 0 28%,rgba(255,170,120,.6) 44%,transparent 70%);transform:translate3d(0,calc(var(--sp,0)*26svh),0);opacity:.95}
+.st-bg .moon{background:radial-gradient(circle at 40% 40%,#fbf7ee 0 36%,rgba(200,195,255,.55) 48%,transparent 70%);opacity:0}
+.st-bg[data-s="3"] .sun{opacity:0}.st-bg[data-s="3"] .moon{opacity:.95}
+.st-bg .br{position:absolute;left:-15%;width:130%;bottom:0;display:block;will-change:transform}
+.st-bg .r1{height:34svh;transform:translate3d(calc(var(--sp,0)*-3%),0,0);fill:color-mix(in srgb,var(--gold) 12%,transparent)}
+.st-bg .r2{height:25svh;transform:translate3d(calc(var(--sp,0)*-6%),0,0);fill:color-mix(in srgb,var(--acc) 12%,transparent)}
+.st-bg .r3{height:16svh;transform:translate3d(calc(var(--sp,0)*-10%),0,0);fill:color-mix(in srgb,var(--acc) 20%,transparent)}
+.st-bg .bn span{position:absolute;right:3%;bottom:7%;font:italic 500 clamp(11rem,34vw,30rem)/.8 Georgia,serif;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--fg) 15%,transparent);opacity:0;transform:translate3d(0,9%,0);transition:opacity .9s ease,transform 1.1s var(--ease)}
+.st-bg .bn span.on{opacity:1;transform:none}
+.st-bg .bn span.done{opacity:0;transform:translate3d(0,-9%,0)}
+@media (max-width:899px){.st-bg .bn span{right:-2%;bottom:auto;top:4%;font-size:clamp(9rem,46vw,15rem)}.st-bg .bo i{right:6%;top:8%}.st.on{margin-top:-10svh}}
+@media print{.st-bg{display:none}}
+@media (max-width:899px){
+.st-bg .bs{animation:none;will-change:auto;inset:0}
+.st-bg .br,.st-bg .bo i{will-change:auto;transform:none!important}
+.st-bg .r1{height:26svh}.st-bg .r2{height:19svh}.st-bg .r3{height:12svh}
+}
+/* v15 perf: hidden layers are not drawn; translate-only drift; adaptive lite tier */
+.st-bg .bs i{visibility:hidden;transition:opacity 1.3s ease,visibility 0s 1.3s}
+.st-bg[data-s="0"] .s0,.st-bg[data-s="1"] .s1,.st-bg[data-s="2"] .s2,.st-bg[data-s="3"] .s3{visibility:visible;transition:opacity 1.3s ease,visibility 0s}
+@keyframes aur{from{transform:translate3d(-2%,0,0)}to{transform:translate3d(3%,-2%,0)}}
+.st-bg .bn span{will-change:transform,opacity}
+.st-lite .st-bg .bs{animation:none;will-change:auto}
+.st-lite .st-bg .bo,.st-lite .st-bg .br,.st-lite .st-bg .bn{display:none}
+.st-lite .st-bg .bs i{transition:opacity .6s ease,visibility 0s .6s}
+.st-lite .st-bg[data-s="0"] .s0,.st-lite .st-bg[data-s="1"] .s1,.st-lite .st-bg[data-s="2"] .s2,.st-lite .st-bg[data-s="3"] .s3{transition:opacity .6s ease,visibility 0s}

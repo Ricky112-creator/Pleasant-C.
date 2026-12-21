@@ -310,9 +310,18 @@ if(arts.length>1&&pin){var pile=document.createElement("div"),txs=document.creat
 var RR=[-3,2.5,-1.5,3.5],DX=["-4%","5%","-2%","4%"];
 var figs=arts.map(function(a,i){var f=$(".st-ph",a);f.style.setProperty("--r",RR[i%4]+"deg");f.style.setProperty("--dx",DX[i%4]);pile.appendChild(f);txs.appendChild(a);dots.appendChild(document.createElement("i"));return f});
 pin.appendChild(pile);pin.appendChild(txs);pin.appendChild(dots);st.style.setProperty("--sn",arts.length);st.classList.add("on");
+var wide=matchMedia("(min-width:900px)"),bg=document.createElement("div");bg.className="st-bg";bg.setAttribute("aria-hidden","true");bg.dataset.s="0";
+bg.innerHTML='<div class="bs"><i class="s0"></i><i class="s1"></i><i class="s2"></i><i class="s3"></i></div><div class="bo"><i class="sun"></i><i class="moon"></i></div><div class="bn">'+arts.map(function(_,k){return"<span>0"+(k+1)+"</span>"}).join("")+'</div>'
++'<svg class="br r1" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 200V140L160 120L300 130L420 90L470 62L560 56L700 58L790 66L860 96L980 118L1100 110L1200 128V200Z"/></svg>'
++'<svg class="br r2" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 200V150Q120 100 240 140T480 120T720 150T960 110T1200 145V200Z"/></svg>'
++'<svg class="br r3" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 200V170Q150 130 300 165T600 150T900 172T1200 150V200Z"/></svg>';
+pin.insertBefore(bg,pin.firstChild);var nums=$$(".bn span",bg);if((navigator.connection&&navigator.connection.saveData)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)){st._lite=1;st.classList.add("st-lite")}
+var fb=function(){bg.style.left="0px";var r=pin.getBoundingClientRect();bg.style.left=(-r.left)+"px";bg.style.width=doc14.clientWidth+"px"};fb();addEventListener("resize",fb);addEventListener("load",fb);
 var dd=$$("i",dots),cs=-2,stk=false;
 var su=function(){stk=false;var r=st.getBoundingClientRect(),tot=r.height-innerHeight,p=tot>0?Math.min(.9999,Math.max(0,-r.top/tot)):0,i=r.top>innerHeight*.55?-1:Math.min(arts.length-1,Math.floor(p*arts.length));
-if(i===cs)return;cs=i;figs.forEach(function(f,k){f.className="st-ph "+(k<i?"done":k===i?"on":"pre")});arts.forEach(function(a,k){a.className="st-s "+(k<i?"done":k===i?"on":"pre")});dd.forEach(function(d,k){d.className=k===i?"on":""})};
+if(wide.matches)bg.style.setProperty("--sp",p.toFixed(3));var lv=r.bottom>0&&r.top<innerHeight;if(lv!==st._lv){st._lv=lv;st.classList.toggle("live",lv)}
+if(lv&&!st._lite){var nw=performance.now();if(st._t&&nw-st._t<400){st._a=(st._a||0)+nw-st._t;st._c=(st._c||0)+1;if(st._c>=24){if(st._a/st._c>30){st._lite=1;st.classList.add("st-lite")}st._a=0;st._c=0}}st._t=nw}else st._t=0;
+if(i===cs)return;cs=i;bg.dataset.s=Math.max(0,i);nums.forEach(function(n,k){n.className=k<i?"done":k===i?"on":""});figs.forEach(function(f,k){f.className="st-ph "+(k<i?"done":k===i?"on":"pre")});arts.forEach(function(a,k){a.className="st-s "+(k<i?"done":k===i?"on":"pre")});dd.forEach(function(d,k){d.className=k===i?"on":""})};
 addEventListener("scroll",function(){if(!stk){stk=true;requestAnimationFrame(su)}},{passive:true});addEventListener("resize",su);su()}}
 /* split-flap board for the two times on Home */
 if(!rm&&window.IntersectionObserver&&Element.prototype.animate){
