@@ -339,4 +339,11 @@ cells.forEach(function(cl,i){var steps=5+i*3,left=steps;cl.v=(cl.t+10-steps)%10;
 setTimeout(function(){(function nx(){if(left<=0)return;left--;flip(cl,(cl.v+1)%10,nx)})()},250+n*120+i*110)})},{threshold:.6});
 cells.forEach(function(cl){});io2.observe(el)})}
 })();
+/* offline support */
+if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+/* the Google map needs internet: show directions text instead when offline */
+function maps(){$$("iframe.map").forEach(function(f){var n=f.nextElementSibling;
+if(!n||!n.classList.contains("map-off")){n=document.createElement("p");n.className="map-off";n.textContent="The map needs internet. Look for the pink building in Kimana, plus code 6G2P+4X.";f.after(n)}
+var on=navigator.onLine;if(on&&f.style.display==="none")f.src=f.getAttribute("src");f.style.display=on?"":"none";n.hidden=on})}
+addEventListener("online",maps);addEventListener("offline",maps);maps();
 })();
